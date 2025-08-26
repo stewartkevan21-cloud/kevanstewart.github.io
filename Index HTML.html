@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevan Stewart - Professional Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2d2d2d;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #87ceeb 0%, #4db8e8 100%);
+            color: #000;
+            padding: 2rem 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translate(-50%, -50%) rotate(0deg); }
+            50% { transform: translate(-50%, -50%) rotate(180deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .subtitle {
+            font-size: 1.3rem;
+            font-weight: 300;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+
+        .contact-info {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(0,0,0,0.1);
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-2px);
+            background: rgba(0,0,0,0.2);
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0,0,0,0.9);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .nav-link {
+            color: #87ceeb;
+            text-decoration: none;
+            font-weight: 500;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(135,206,235,0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .nav-link:hover::before {
+            left: 100%;
+        }
+
+        .nav-link:hover {
+            background: rgba(135,206,235,0.1);
+            transform: translateY(-2px);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Sections */
+        .section {
+            margin: 4rem 0;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #87ceeb;
+            margin-bottom: 2rem;
+            text-align: center;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #87ceeb, #4db8e8);
+            border-radius: 2px;
+        }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(145deg, #2a2a2a, #1e1e1e);
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 1.5rem 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border: 1px solid rgba(135,206,235,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(135,206,235,0.05), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(135,206,235,0.1);
+            border-color: rgba(135,206,235,0.3);
+        }
+
+        .card h3 {
+            color: #87ceeb;
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .card .meta {
+            color: #888;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+
+        .card p, .card li {
+            color: #ccc;
+            margin-bottom: 0.5rem;
+        }
+
+        .card ul {
+            margin-left: 1.5rem;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .skill-category {
+            background: linear-gradient(145deg, #2a2a2a, #1e1e1e);
+            border-radius: 15px;
+            padding: 1.5rem;
+            border: 1px solid rgba(135,206,235,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .skill-category:hover {
+            border-color: rgba(135,206,235,0.3);
+            transform: translateY(-3px);
+        }
+
+        .skill-category h4 {
+            color: #87ceeb;
+            margin-bottom: 1rem;
+            font-size: 1.2rem;
+        }
+
+        .skill-item {
+            background: rgba(135,206,235,0.1);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            margin: 0.5rem 0.5rem 0.5rem 0;
+            display: inline-block;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            background: rgba(135,206,235,0.2);
+            transform: scale(1.05);
+        }
+
+        /* Summary */
+        .summary {
+            background: linear-gradient(145deg, #87ceeb, #4db8e8);
+            color: #000;
+            border-radius: 15px;
+            padding: 2rem;
+            margin: 2rem 0;
+            font-size: 1.1rem;
+            font-weight: 500;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(135,206,235,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            color: #87ceeb;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+            border-top: 2px solid rgba(135,206,235,0.3);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .nav-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+            
+            .skills-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Scroll indicator */
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: linear-gradient(90deg, #87ceeb, #4db8e8);
+            z-index: 1001;
+            transition: width 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <header>
+        <div class="hero-content">
+            <h1>KEVAN STEWART</h1>
+            <div class="subtitle">Data Analyst & Hospitality Professional</div>
+            <div class="contact-info">
+                <div class="contact-item">
+                    <span>📧</span>
+                    <span>stewart.kevan21@gmail.com</span>
+                </div>
+                <div class="contact-item">
+                    <span>📞</span>
+                    <span>1-740-249-7731</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="nav-container">
+            <a href="#summary" class="nav-link">About</a>
+            <a href="#experience" class="nav-link">Experience</a>
+            <a href="#skills" class="nav-link">Skills</a>
+            <a href="#education" class="nav-link">Education</a>
+            <a href="#contact" class="nav-link">Contact</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <section id="summary" class="section">
+            <div class="summary">
+                I am a detail-oriented analyst with a background in qualitative and statistical analysis, budgeting and forecasting. I am highly motivated and result-driven, seeking to advance my career in the Energy industry where my analytical and technical skills can be utilized to support company strategies and improve efficiency and profitability.
+            </div>
+        </section>
+
+        <section id="experience" class="section">
+            <h2 class="section-title">Professional Experience</h2>
+            
+            <div class="card">
+                <h3>CASD Coordinator</h3>
+                <div class="meta">TQL, Ohio | June 2024 – Present</div>
+                <p>Investigating payment and billing data for Prepaid and Postpaid Customers. Extracting data from payment systems and moving it to Microsoft Dynamics GP, completing error checks and supporting our sales floor nationwide.</p>
+            </div>
+
+            <div class="card">
+                <h3>Night Auditor</h3>
+                <div class="meta">Residence Inn, Ohio | May 2024 – Present</div>
+                <p>Reporting hotel metrics including Occupancy, Average Daily Rate (ADR), Revenue Available per Room (RevPAR) among other key performance indicators. Managing front desk duties and serving as Manager of the night shift.</p>
+            </div>
+
+            <div class="card">
+                <h3>Real-Time Adherence Analyst</h3>
+                <div class="meta">Digicel, Jamaica | July 2022 - May 2023</div>
+                <ul>
+                    <li>Developed staff schedules and collected performance data and customer feedback</li>
+                    <li>Analyzed data to identify problem areas and forecast schedules</li>
+                    <li>Prepared workforce analysis reports for company leadership</li>
+                    <li>Used call statistics to prepare daily and on-demand reports</li>
+                    <li>Managed shrinkage factors like breaks and training to optimize schedule hours</li>
+                    <li>Assisted with payroll accuracy and timely submission</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Customer Experience Supervisor</h3>
+                <div class="meta">Digicel, Jamaica | July 2017 - May 2023</div>
+                <ul>
+                    <li>Led a team of agents focused on selling cable services and providing excellent customer support</li>
+                    <li>Guided team to consistently meet and exceed sales goals through targeted coaching</li>
+                    <li>Emphasized exceptional customer service and quality interactions</li>
+                    <li>Handled and resolved escalated calls promptly and effectively</li>
+                    <li>Assessed key metrics including call quality, customer satisfaction, and conversion rates</li>
+                </ul>
+            </div>
+
+            <div class="card">
+                <h3>Student Employee</h3>
+                <div class="meta">The Lodge at Hocking College | May 2023 – May 2024</div>
+                <p>Attended off-site catered events and managed daily operations of housekeeping, landscaping, and front desk services.</p>
+            </div>
+        </section>
+
+        <section id="skills" class="section">
+            <h2 class="section-title">Skills & Expertise</h2>
+            
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <h4>Personal Skills</h4>
+                    <div class="skill-item">Analytical & Troubleshooting</div>
+                    <div class="skill-item">Communication</div>
+                    <div class="skill-item">Leadership</div>
+                    <div class="skill-item">Problem Solving</div>
+                    <div class="skill-item">Teamwork</div>
+                    <div class="skill-item">Time Management</div>
+                    <div class="skill-item">Organizational Vision</div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Technical Skills</h4>
+                    <div class="skill-item">Microsoft Office</div>
+                    <div class="skill-item">Microsoft Dynamics GP</div>
+                    <div class="skill-item">Workday</div>
+                    <div class="skill-item">Data Analysis</div>
+                    <div class="skill-item">Statistical Analysis</div>
+                    <div class="skill-item">Budgeting & Forecasting</div>
+                </div>
+
+                <div class="skill-category">
+                    <h4>Certifications</h4>
+                    <div class="skill-item">Supervisory Management</div>
+                    <div class="skill-item">Managing Front Desk Operations</div>
+                    <div class="skill-item">ServSafe</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="education" class="section">
+            <h2 class="section-title">Education</h2>
+            
+            <div class="card">
+                <h3>Associates of Science - Hospitality and Events Management</h3>
+                <div class="meta">Hocking College, Nelsonville Ohio | 2023-2024</div>
+            </div>
+
+            <div class="card">
+                <h3>Bachelor of Science - Hospitality and Events Management</h3>
+                <div class="meta">Western Hospitality Institute, Montego Bay | 2022-2024</div>
+            </div>
+
+            <div class="card">
+                <h3>Bachelor of Science - Alternative Energy Physics</h3>
+                <div class="meta">University of the West Indies | 2010-2015</div>
+            </div>
+        </section>
+
+        <section id="volunteer" class="section">
+            <h2 class="section-title">Voluntary Service</h2>
+            
+            <div class="card">
+                <h3>Community Involvement</h3>
+                <ul>
+                    <li>Class Monitor for Grade 1 at Portmore Missionary Prep</li>
+                    <li>PTA Assistant President at Truth Tabernacle</li>
+                </ul>
+            </div>
+        </section>
+    </div>
+
+    <footer id="contact">
+        <div class="container">
+            <h3>Let's Connect</h3>
+            <p>Ready to bring analytical expertise and leadership to your team</p>
+            <div style="margin-top: 1rem;">
+                <strong>stewart.kevan21@gmail.com | 1-740-249-7731</strong>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href').substring(1);
+                const targetElement = document.getElementById(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll indicator
+        window.addEventListener('scroll', function() {
+            const scrollTop = window.pageYOffset;
+            const docHeight = document.body.scrollHeight - window.innerHeight;
+            const scrollPercent = (scrollTop / docHeight) * 100;
+            document.getElementById('scrollIndicator').style.width = scrollPercent + '%';
+        });
+
+        // Animate sections on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Add some interactive hover effects
+        document.querySelectorAll('.card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-5px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
